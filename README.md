@@ -1,1 +1,12 @@
 # Modul-9-Software-architechture-subscriber
+
+> What is amqp?
+
+AMQP (Advanced Message Queuing Protocol) merupakan protokol standar untuk pertukaran pesan secara asinkron yang memungkinkan berbagai layanan berkomunikasi melalui perantara message broker tanpa perlu terhubung secara langsung. Dengan memanfaatkan mekanisme seperti queue, routing, dan sistem publish/subscribe, protokol ini menjamin pengiriman data yang aman dan reliabel, sehingga menjadi pilihan utama dalam membangun arsitektur sistem yang skalabel, tahan terhadap kegagalan, serta mampu menangani pemrosesan data secara real-time.
+
+> What does it mean? guest:guest@localhost:5672 , what is the first guest, and what is the second guest, and what is localhost:5672 is for?
+
+1. guest pertama adalah username yang digunakan untuk autentikasi ke server rabbitmq.
+2. guest kedua adalah password yang digunakan untuk autentikasi ke server rabbitmq.
+3. localhost:5672 adalah alamat host dan port dimana server RabbitMQ berjalan, dalam kasus ini karena hostnya adalah localhost berarti server berjalan di komputer kita (lokal), sedangkan 5672 adalah port default yang digunakan protokol AMQP untuk komunikasi.
+
