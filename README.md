@@ -1,5 +1,6 @@
 # Modul-9-Software-architechture-subscriber
 
+## Reflection
 > What is amqp?
 
 AMQP (Advanced Message Queuing Protocol) merupakan protokol standar untuk pertukaran pesan secara asinkron yang memungkinkan berbagai layanan berkomunikasi melalui perantara message broker tanpa perlu terhubung secara langsung. Dengan memanfaatkan mekanisme seperti queue, routing, dan sistem publish/subscribe, protokol ini menjamin pengiriman data yang aman dan reliabel, sehingga menjadi pilihan utama dalam membangun arsitektur sistem yang skalabel, tahan terhadap kegagalan, serta mampu menangani pemrosesan data secara real-time.
@@ -10,3 +11,7 @@ AMQP (Advanced Message Queuing Protocol) merupakan protokol standar untuk pertuk
 2. guest kedua adalah password yang digunakan untuk autentikasi ke server rabbitmq.
 3. localhost:5672 adalah alamat host dan port dimana server RabbitMQ berjalan, dalam kasus ini karena hostnya adalah localhost berarti server berjalan di komputer kita (lokal), sedangkan 5672 adalah port default yang digunakan protokol AMQP untuk komunikasi.
 
+## Simulation slow response
+![alt text](./images/slow.png)
+
+Dari gambar tersebut, kita dapat lihat bahwa jumblah queue peak pada 7 messages ketika saya run publisher 3 kali. Hal ini disebebkan karena delay yang kita tambahkan di program subscriber membuat subscriber membutuhkan waktu yang lebih lama untuk memprosess messagesnya dibanding publisher bisa mengirim makannya ada messages pada queue. Sedikit notes, karena ada delay yang cukup lama dari menjalan `cargo run` dan program publisher berjalan, saya harus menambahkan delay menjadi 2 detik dan jumblah message pada queue tidak terlalu tinggi

@@ -11,7 +11,7 @@ impl MessageHandler<UserCreatedEventMessage> for UserCreatedHandler {
     fn handle(&self, message: Box<UserCreatedEventMessage>) -> Result<(), HandleError> {
         let ten_millis = time::Duration::from_millis(1000);
         let now = time::Instant::now();
-        // thread::sleep(ten_millis);
+        thread::sleep(time::Duration::from_secs(2));
         println!(
             "In Alvin’s Computer [2406400070]. Message received: {:?}",
             message
