@@ -15,3 +15,8 @@ AMQP (Advanced Message Queuing Protocol) merupakan protokol standar untuk pertuk
 ![alt text](./images/slow.png)
 
 Dari gambar tersebut, kita dapat lihat bahwa jumblah queue peak pada 7 messages ketika saya run publisher 3 kali. Hal ini disebebkan karena delay yang kita tambahkan di program subscriber membuat subscriber membutuhkan waktu yang lebih lama untuk memprosess messagesnya dibanding publisher bisa mengirim makannya ada messages pada queue. Sedikit notes, karena ada delay yang cukup lama dari menjalan `cargo run` dan program publisher berjalan, saya harus menambahkan delay menjadi 2 detik dan jumblah message pada queue tidak terlalu tinggi
+
+## Running at least three subscribers"
+![alt text](./images/more.png)
+![alt text](./images/terminal.png)
+dengan menggunakan 3 subscriber, kita dapat melihat bahwa peak jumblah queue lebih rendah (hanya 2) dan menurun lebih cepat. Hal ini disebabkan karena terdapat lebih banyak consumer yang secara bersamaan mengambil pesan dari queue. Pada gambar kedua, kita dapat melihat bahwa RabbitMQ berhasil menyebarkan beban pesan kepada ketiga konsumer secara merata.
